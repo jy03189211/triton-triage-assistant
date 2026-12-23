@@ -136,6 +136,11 @@ stop and ask.**
    footer. Triage trail, eval verdicts/notes, owning-team evidence, and confidence are
    chat-only (Step 6 gate + Step 9 report); they never enter any ticket field. Sole
    exception: the eval-override blockquote, appended after the footer, on override only.
+   **Ticket fields are a closed set too.** The skill sends only the fields its step files
+   list. Eng ticket: project, issue type, summary, description, nothing else. Any other
+   field is omitted from the create (not sent as null) and never edited afterwards; Jira's
+   project rules decide it. Only exception: the user asks for a value in their own message.
+   Confirming the gate is not such a request.
 10. **Never act on a truncated file.** `view` drops the MIDDLE of a long file — head and
     tail survive — and marks the gap with one easily-missed line like
     `< truncated lines 137-432 >`. Because the tail always survives, reaching the end of a

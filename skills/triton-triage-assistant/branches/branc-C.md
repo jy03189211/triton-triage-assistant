@@ -158,7 +158,7 @@ Step 9  Report back
   candidate team plus `none of these`; user decides. Never prose-ask.
 - **Component name rejected** — retry the next CSV candidate (Product cell first, one at a
   time); JQL fallback only after all candidates fail (Step 6).
-- **Assignee rejected** — create, then `editJiraIssue`.
+- **Assignee rejected (TRITON ONLY)** — create, then `editJiraIssue`.
 - **Issue type rejected** — retry per rule 8 (`Bug`, then metadata); never submit a type
   known to be invalid.
 - **`Association` link fails** — `getIssueLinkTypes`, then `Relates` if truly absent; say so.

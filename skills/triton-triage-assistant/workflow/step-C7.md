@@ -67,8 +67,8 @@ Use the ids in the tables below and both problems disappear on the first attempt
 
 Submit an option field as `{"id": "<option id>"}`. These four are constants, not judgments:
 do NOT vary them by symptom, product, or eval outcome, and never ask the user to confirm
-them. They are metadata, so rule 9 (closed description body) is untouched — rule 9 governs
-the description text, not Jira fields.
+them. They are fields this step lists for TRITON, so rule 9 allows them there; it never
+allows them on the eng ticket.
 
 *CSV-driven fields — from the Step-5 matched row (the SAME row that gave `Project Key`):*
 
@@ -105,7 +105,7 @@ Report any field that could not be set; never silently omit one.
 Both follow rule 8 anyway (`Defect` first, `Bug` on rejection) — this note just means the
 retry is expected for `CI` and should not be treated as an anomaly.
 
-**Verification (A2 / rule 8):** read `key` and `assignee` straight from the create response.
+**Verification (A2 / rule 8, assignee check TRITON ONLY):** read `key` and `assignee` straight from the create response.
 Call `getJiraIssue` (`fields: ["key","assignee"]`) ONLY if that response is missing the
 assignee. A clean create with the expected assignee needs no follow-up call. (A rejected
 assignee is a different case — handled by the assignee-rejected path above, not `getJiraIssue`.)
@@ -131,7 +131,7 @@ re-check the description string being submitted:
 **7b. Create the eng ticket** (same step — both creates belong to Step 7).
 
 `createJiraIssue` in the resolved eng project: same summary, shared template with `ENG`
-framing, leave unassigned/project default unless the user says otherwise. Read the key from
+framing; send only the eng fields allowed by rule 9 (same for the `Bug` retry). Read the key from
 the create response (no verify call unless it is missing). **Parallelism (A1, conditional):**
 the TRITON and eng creates are independent — the keys are only needed together at Step 8's
 link — so they MAY be issued in the same turn WHEN the TRITON component is already certain:

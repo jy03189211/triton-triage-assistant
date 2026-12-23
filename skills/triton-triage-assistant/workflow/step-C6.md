@@ -45,7 +45,7 @@ single bash for the CSV; do not split them across sequential turns)**: `atlassia
 the rule-7 project-key probe (only when a user-supplied key still needs verifying — CSV
 keys skip it), and the CSV read. Then, from their results (read-only):
 
-- **defect:** `atlassianUserInfo` → `accountId` (assign by accountId, display email;
+- **TRITON assignee (TRITON ONLY):** `atlassianUserInfo` → `accountId` (assign by accountId, display email;
   resolve via `lookupJiraAccountId` if missing).
 - **TRITON project:** `TRITON` — fixed and known, no verification ever needed.
   Issue type is **`Defect`** — no metadata fetch (rule 8).
@@ -85,7 +85,7 @@ wrapped in payload markers, which Step 7 sends byte-for-byte:
 --- END TRITON DESCRIPTION ---
 ```
 the eng ticket **as a diff, not a second full body** — one line stating
-project/type/assignee plus "description identical to TRITON except: `Summary` label instead
+project/type plus "description identical to TRITON except: `Summary` label instead
 of `Symptom`, no footer" — and the link `TRITON-xxxx is associated with <ENG>-yyyy`. Never
 render the shared description twice, and do not separately re-list a parsed summary — the
 description in the payload markers already carries it (C9). Only the text between the
