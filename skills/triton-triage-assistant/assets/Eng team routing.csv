@@ -1,0 +1,25 @@
+﻿,Product,Component,Project Key,Team,Slack Channel,Reference,Dev Owner Group,Jira Components,Dev Owner Group ID
+1,UDS,"dashboard widget, tabs included in the UDS",RPT,Alpage,#eng-unified-dashboards ,,UDS,UDS,98813
+2,"Newsletter, Newsfeeds","Distribution,Template,Delivery Schedule,Add Content",MN,PRS,#eng-media-intelligence,,PRS - Newsletters & Newsfeeds,Newsletter,73791
+3,Media Relation,"Outreach, PR Assistant, Media List, Journalist, Newsdesks, Private contacts",MM,PRS,#eng-media-intelligence,,PRS - Media Relations,Media Relation,73789
+4,Explore,"Standard search, widget, Label, Content View, Analytics View, Content and analytics, Classic analytics, Brand analytics, X insights tab, Authors tab, Media Contacts tab, Overview, Top Locations, AI-Powered Clusters, Top Keywords and Entities, Top Keyword Sentiment, Top Scenes and Objects, Top Hashtags, Engagement Trend by Source Type, Most Engaged Content, Top Shared Links",ALPHA,Alpha Flight,#alpha-flight,,Alpha Flight,Explore,32594
+5,Klear,"campaign, profile",KLEAR,Klear,#Klear,,Klear,Klear,32618
+6,Explore+,"Assets, optimized search, Author list",CI,Alpage,#eng-explore-plus,,LinkFluence,Explore+,36775
+7,Company Management,"Account, User Setting, Permission, Workspace, Entitlement, Visibility",MAF,Carlito's Way,#carlitos-el-paraiso,,Carlito's Way,User Settings,32597
+8,Smart Alerts,"Spike alert, Every mention alert, Top Reach,  Alert integration with slack, Micorsoft Teams, Dingtalk, Email, Digest Reports, Newswire",MUSTANGS,Mustangs,#Mustangs,,Mustangs,Smart Alerts,32625
+9,Engagement,"Publish, Conversation",SMM,MI-Engage,#eng-team-engage,,Engage,Engage,73794
+10,Content Stream & Monitor,"Trends Center,Monitor View, Content Stream, Tagging",UCS,UCS,#content-stream,,UCS,Content Stream & Monitor,36778
+11,Measure,"Measure dashboard, Measure data backfilling, Measure data discrepancy",UAD,Measure,#measure-uds-support,,Engage - Measure (Analytics),Measure,32644
+12,API,"One time/ Recurring / Streaming API, Export Console",ROB,Robin,#eng-robin,,Robin,API,32635
+13,"Added Contents Extension, SourceHub","browser, extension",HEDGE,Hedgehog,#eng-content-sources,,HEDGE,Content,32609
+14,"Earned Public Social Data, Owned Content Ingestion, Social Connection","Earned Public YouTube, Earned Public Instagram, Earned Public Facebook, Earned Public Discord, Earned Public TikTok, Earned Public Threads, Earned Weibo, Earned Douyin, Earned Chinese Content, Owned Content Ingestion",INCP,Inception,#inception,,Inception,Social Connections,32614
+15,GEN AI Lens,,GAIL,GenAI,#eng-team-genai-lens,,LKF AI,GenAI Lens,45332
+16,Mira,"Prompts, Mira project, Mira agent, Mira API",MIRA,Mira,#eng-mira,,Mira,Mira,97766
+17,engagement metrics,"Social Engagement Metrics, Social Echo, Editorial Echo",EMET,Tally,#tally,,Tally,Social Echo,32641
+18,Horace,"Boolean, search API, IR",IR,Horace,#horace,,Horace,Searches,32611
+19,Knowledge Graph,"Knowledge Graph, Enrichment, namedEntities, Top Entities, Industry classification",KG,Gremlins,#knowledge-graph,,Knowledge Graph (KG),Enrichments,32619
+20,Mercury,"Mobile, Android app, iOS app",MOB,Mercury,#mercury2,,Mercury,Mobile,32623
+21,Radarly,"warmup job, insight page",SUPPORTLKF,lf_platform,#linkfluence-engineering,,LinkFluence,Explore+,36775
+22,Tags,Tags,FLA,Flamingo,#flamingo,,Flamingo,Tags,32605
+23,Explore,"Custom Categories, filters, hide, author list, custom fields",SUPPORTLKF,Alpage,#team-alpage,,Alpage,Explore,45333
+23,Explore+,"Data Retrieval, backfill, Retrieve Past Mentions, Geolocation",LFDA,dartagnan,#dartagnan,,dartagnan,Explore+,45334

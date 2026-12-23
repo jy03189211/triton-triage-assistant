@@ -1,0 +1,8 @@
+﻿ID,Request Description,Action,Product(if applicable),Team,Channel,Tool (if applicable),Reference
+1,updating the company's country (for example from US to AU),Raise an ENG ticket to Carlitos,Company Management,Carlito's Way,#carlitos-el-paraiso,,https://meltwater.slack.com/archives/CB1EZMNJZ/p1783903320831719
+2,For updating the locaion of  an social media author,create a pull request in the geo-service repo and submit it to the haven team.,Author Enrichment Service,Haven,#haven,https://github.com/meltwater/geo-service/blob/main/src/main/resources/overrides.json,https://meltwater.slack.com/archives/C966GFD71/p1749488410195959
+3,Request to Bulk Add Users to an Company/ workspace,bulk call API,Company Management,Triton,,"curl --location 'https://v1.identity.meltwater.io/bff/manage_users' \
+-X POST \
+--header 'content-type: application/json' \",https://app.intercom.com/a/inbox/nrrln6l2/inbox/team/9371845/conversation/215474946752146?view=Table
+4,Dashboard restore,restore dashboard with the LKR link,Dashboard,UDS,#eng-unified-dashboards,https://linkfluence-r4dar-admin-prod.meltwater.io/journal?page=1&order=desc&objectId=52282,https://meltwater.slack.com/archives/C07TD1DA41X/p1783519788580849?thread_ts=1783437490.033959&cid=C07TD1DA41X
+5,Print usage export,export data from Superset DB,Premium Content,,,https://compliance-reporting-superset.meltwater.io/sqllab/,
