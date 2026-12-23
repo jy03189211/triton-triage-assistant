@@ -28,12 +28,14 @@ Load these ONLY now — see the staged-loading table below.
 - **Jira MCP (the only tools the happy path loads):** `atlassianUserInfo`,
   `createJiraIssue`, `editJiraIssue`, `createIssueLink`, `lookupJiraAccountId`,
   `searchJiraIssuesUsingJql` (doubles as the rule-7 project-key probe), `getJiraIssue`
-  (the Step 8b MRR verification always runs, so this one is core, not fallback).
+  (the Step 8b MRR verification always runs, so this one is core, not fallback),
+  `transitionJiraIssue` (Step 8c TRITON status; comes from load #6, not #2).
 - **Jira fallback-only tools** — invoked only in their documented fallback cases. They
   ride along with the Jira load when they rank high enough; if one is absent, go straight
   to its documented fallback, do not hunt for it individually:
   `getJiraProjectIssueTypesMetadata` — only after both `Defect` and `Bug` are rejected
   (rule 8); `getIssueLinkTypes` — only if the `Association` link fails;
+  `getTransitionsForJiraIssue` — only if the Step 8c transition is rejected;
   `getVisibleJiraProjects` — full project list, only for fuzzy team-name matching when
   the CSV has no row (rule 7; verified query `getVisibleJiraProjects get projects`);
   `getAccessibleAtlassianResources` — only if a call 404s on the known cloudId.
@@ -64,9 +66,10 @@ Known Meltwater cloudId: `8b043a69-0478-492e-9dd0-4f20aa87de18`
 | 3 | **Same turn as #2, always** | `Atlassian user info account` | `atlassianUserInfo` — see the recall note below |
 | 4 | **Only** if the user approved Step-5 fallback research | `Confluence page read search` | Confluence tools |
 | 5 | **Only** if the user approved the Slack fallback | `Slack search` | Slack tools |
+| 6 | **Same turn as #2, always** (`max_results` 2) | `transition Jira issue status` | `transitionJiraIssue`, `getTransitionsForJiraIssue` — query #2 does not recall them |
 
 **Loads #4 and #5 are conditional and normally never fire.** A defect run that matches a
-CSV row — the overwhelming majority — issues exactly #2 and #3. Never pre-load Confluence
+CSV row — the overwhelming majority — issues exactly #2, #3 and #6. Never pre-load Confluence
 or Slack "in case Step 5 misses": if the CSV matches, they are dead weight, and if it does
 not, Step 5 stops for user approval anyway, which is the natural moment to load them.
 
@@ -85,7 +88,7 @@ Atlassian schema dump, ~12 overlapping tool schemas re-sent for one tool. Two qu
 issued together cost one dump plus one small delta; two queries issued turns apart cost
 two dumps.
 
-No `tool_search` calls outside these five. The Jira dump is deliberately deferred to
+No `tool_search` calls outside these six. The Jira dump is deliberately deferred to
 this point: Branch A/B runs never touch Jira, and this skill's core value is stopping most
 runs at A/B — an opening Atlassian load taxes every non-defect ticket for nothing. A
 tool that did not appear in its designated load is treated as unavailable for this
@@ -98,6 +101,7 @@ function, never as camelCase tool names. Verified mappings:
 - `createIssueLink` → `link between two Jira issues`
 - `atlassianUserInfo` → `Atlassian user info account` — **must be its own query (load #3);
   the combined query #2 does not recall it**
+- `transitionJiraIssue` / `getTransitionsForJiraIssue` → `transition Jira issue status` (load #6)
 - `getConfluencePage` / Rovo `search` → `Confluence page read search`
 - `getJiraIssue` → `get Jira issue details`
 - `getVisibleJiraProjects` → `getVisibleJiraProjects get projects` (its description is just
@@ -123,7 +127,7 @@ memory, and do NOT pre-read the whole set at run start.
 | 6 | `workflow/step-C6.md` | **Confirmation gate (mandatory)** + eng-project resolution |
 | — | `workflow/ticket-template.md` | Shared description template (read with Step 6, reused at Step 7) |
 | 7 | `workflow/step-C7.md` | Create the TRITON ticket (7a) and the eng ticket (7b) |
-| 8 | `workflow/step-C8.md` | Link the tickets + MRR write-back and its mandatory verification (8b) |
+| 8 | `workflow/step-C8.md` | Link the tickets + MRR write-back and its mandatory verification (8b) + TRITON status → `Awaiting Dev Team` (8c) |
 | 9 | `workflow/step-C9.md` | Report back + Slack raise suggestion |
 
 **One file at a time, in order (hard rule).** Read a step's file, finish that step, then
@@ -140,7 +144,7 @@ Step 4  Sub-type + eval gate                 (read-only)
 Step 5  Team ownership recommendation        (read-only)
 Step 6  Confirmation gate (MANDATORY)
 Step 7  Create TRITON (7a) + eng (7b)
-Step 8  Link + MRR write-back (8b verify)
+Step 8  Link + MRR write-back (8b verify) + TRITON status (8c)
 Step 9  Report back
 ```
 
@@ -162,6 +166,8 @@ Step 9  Report back
 - **Issue type rejected** — retry per rule 8 (`Bug`, then metadata); never submit a type
   known to be invalid.
 - **`Association` link fails** — `getIssueLinkTypes`, then `Relates` if truly absent; say so.
+- **TRITON status not set (Step 8c)** — not linked: leave the status alone; transition
+  rejected: one lookup, one retry. Either way, report it in Step 9 as an action item.
 - **MRR verification mismatch (Step 8b)** — one `editJiraIssue` retry, one re-read; if it
   still disagrees, stop and report expected vs actual with the manual-fix instruction.
   Never loop against the sync bot, never report the run as clean.

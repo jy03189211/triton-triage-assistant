@@ -86,7 +86,8 @@ wrapped in payload markers, which Step 7 sends byte-for-byte:
 ```
 the eng ticket **as a diff, not a second full body** — one line stating
 project/type plus "description identical to TRITON except: `Summary` label instead
-of `Symptom`, no footer" — and the link `TRITON-xxxx is associated with <ENG>-yyyy`. Never
+of `Symptom`, no footer" — the link `TRITON-xxxx is associated with <ENG>-yyyy`, and the
+status change `TRITON-xxxx → Awaiting Dev Team` (Step 8c, once linked). Never
 render the shared description twice, and do not separately re-list a parsed summary — the
 description in the payload markers already carries it (C9). Only the text between the
 BEGIN/END markers is ticket content. The drafts at this gate are final content (rule 2 —

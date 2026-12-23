@@ -20,7 +20,10 @@ markdown — NOT inside a code fence. Only the Slack raise message and the Inter
 snippet use code fences (they are meant to be copy-pasted).
 
 Short English result block: triage trail; TRITON key + browse URL + assignee; eng key +
-browse URL; link line (note if `Relates` was used). **MRR line (whenever Step 2 found a
+browse URL; link line (note if `Relates` was used). **Status line (always):** if Step 8c
+succeeded, one line saying the TRITON status is `Awaiting Dev Team`; otherwise a ⚠️ action
+item saying why it was not set and asking the user to set it by hand (after linking, if the
+link is also missing). **MRR line (whenever Step 2 found a
 value):** report the Step 8b verification outcome — on a match, one line confirming the
 field holds the expected value; on a **mismatch after the retry, surface it as a ⚠️ action
 item, not a footnote** — expected vs actual and the manual-fix instruction. A run whose

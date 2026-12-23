@@ -3,10 +3,11 @@
 Read from `branches/branc-C.md`. READ-ONLY — nothing is created here.
 
 **Precondition check (do this first).** The Jira tool loads must already have happened, and
-loads **#2 AND #3 must have been issued in the SAME turn** — query #2 does not recall
-`atlassianUserInfo`, and issuing #3 later costs a second full Atlassian schema dump
-(~1.5–2k tokens of pure repetition, plus the Confluence schemas a second time). If #3 was
-not issued alongside #2, issue it now and note the waste; do not repeat the mistake later.
+loads **#2, #3 AND #6 must have been issued in the SAME turn** — query #2 recalls neither
+`atlassianUserInfo` (#3) nor `transitionJiraIssue` (#6), and issuing them later costs a
+second full Atlassian schema dump (~1.5–2k tokens of pure repetition, plus the Confluence
+schemas a second time). If #3 or #6 was not issued alongside #2, issue it now and note the
+waste; do not repeat the mistake later.
 
 > **⚠️ You are still inside the TRITON Triage Assistant skill.** The `## Global rules`
 > in `SKILL.md` (rules 1–10) remain in force here and are NOT restated. If they are not in
